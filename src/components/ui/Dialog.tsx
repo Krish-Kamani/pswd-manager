@@ -16,13 +16,34 @@ interface DialogProps {
 /** Accessible modal dialog with focus management. */
 export function Dialog({ open, onClose, title, description, children, dismissable = true }: DialogProps) {
   const dialogRef = useRef<HTMLDivElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  const dismissableRef = useRef(dismissable);
+  dismissableRef.current = dismissable;
 
+  // Capture the element that had focus before the dialog opened. This must
+  // happen in the render phase: by the time effects run, React has already
+  // applied `autoFocus` inside the dialog, so `document.activeElement` would
+  // point at the dialog's own input and focus would never return to the
+  // element that opened it.
+  const restoreFocusRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
+  if (open && !wasOpenRef.current) {
+    wasOpenRef.current = true;
+    restoreFocusRef.current = document.activeElement as HTMLElement | null;
+  } else if (!open) {
+    wasOpenRef.current = false;
+  }
+
+  // The effect runs only when `open` flips, never on every parent render.
+  // Re-running it on re-render would steal focus from whichever input the
+  // user is typing in (inline onClose/onDismiss callbacks change identity
+  // on each keystroke), which is exactly the reported bug.
   useEffect(() => {
     if (!open) return;
-    const previouslyFocused = document.activeElement as HTMLElement | null;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && dismissable) onClose();
+      if (event.key === 'Escape' && dismissableRef.current) onCloseRef.current();
     };
     document.addEventListener('keydown', onKeyDown);
     document.body.style.overflow = 'hidden';
@@ -30,8 +51,16 @@ export function Dialog({ open, onClose, title, description, children, dismissabl
     const timer = window.setTimeout(() => {
       const node = dialogRef.current;
       if (node) {
+        // Prefer an explicit autofocus target (e.g. password fields, typed
+        // confirmations). Without this, the header close button wins the
+        // generic query and steals focus from the intended input.
+        const autofocus = node.querySelector<HTMLElement>('[data-autofocus]');
+        if (autofocus) {
+          autofocus.focus();
+          return;
+        }
         const focusable = node.querySelector<HTMLElement>(
-          '[data-autofocus], button, input, select, textarea, a[href]',
+          'button, input, select, textarea, a[href]',
         );
         focusable?.focus();
       }
@@ -41,9 +70,9 @@ export function Dialog({ open, onClose, title, description, children, dismissabl
       document.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = '';
       window.clearTimeout(timer);
-      previouslyFocused?.focus();
+      restoreFocusRef.current?.focus();
     };
-  }, [open, onClose, dismissable]);
+  }, [open]);
 
   if (!open) return null;
 

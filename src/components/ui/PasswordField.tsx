@@ -36,6 +36,7 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
             aria-label={label}
             error={error}
             {...props}
+            data-autofocus={props.autoFocus ? '' : undefined}
             className={`pr-11 ${props.className ?? ''}`}
           />
           <button

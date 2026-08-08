@@ -31,6 +31,25 @@ if (!globalThis.localStorage) {
   }
 }
 
+// jsdom does not implement `matchMedia`; framer-motion consults it for
+// reduced-motion preferences, so component tests need a stub.
+if (typeof window !== 'undefined' && !window.matchMedia) {
+  Object.defineProperty(window, 'matchMedia', {
+    configurable: true,
+    value: (query: string): MediaQueryList =>
+      ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: () => {},
+        removeListener: () => {},
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        dispatchEvent: () => false,
+      }) as MediaQueryList,
+  });
+}
+
 afterEach(() => {
   cleanup();
 });
