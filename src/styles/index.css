@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-vault-bg text-zinc-200 antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.vault.accent');
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: rgba(52, 211, 153, 0.25);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-vault-border bg-vault-surface;
+  }
+
+  .card-hover {
+    @apply transition-colors duration-150 hover:border-zinc-700 hover:bg-vault-raised;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-vault-border bg-vault-bg px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 transition focus:border-vault-accent focus:outline-none;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-zinc-300;
+  }
+
+  .kbd {
+    @apply rounded border border-vault-border bg-vault-raised px-1.5 py-0.5 font-mono text-[11px] text-zinc-400;
+  }
+}
+
+@layer utilities {
+  .privacy-blur {
+    filter: blur(14px) saturate(0.6);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Thin, unobtrusive scrollbars for the dark UI */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #2a2a35 transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #2a2a35;
+    border-radius: 9999px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
