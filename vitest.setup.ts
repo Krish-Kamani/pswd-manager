@@ -1,5 +1,5 @@
 /**
- * Vitest global setup for KrishVault.
+ * Vitest global setup for PSWD Manager.
  *
  * - `fake-indexeddb` provides an in-memory IndexedDB so vault tests never
  *   touch real browser storage.

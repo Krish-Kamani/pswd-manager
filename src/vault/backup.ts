@@ -4,8 +4,8 @@
  * The backup format mirrors the on-device encrypted storage:
  *
  *   {
- *     format: 'krishvault-backup',
- *     app: 'KrishVault',
+ *     format: 'pswd-manager-backup',
+ *     app: 'PSWD Manager',
  *     version: 1,
  *     exportedAt: number,
  *     metadata: VaultMetadata,   // salt, KDF params, wrapped vault key
@@ -46,8 +46,8 @@ export async function exportBackup(): Promise<BackupBundle> {
   }));
 
   return {
-    format: 'krishvault-backup',
-    app: 'KrishVault',
+    format: 'pswd-manager-backup',
+    app: 'PSWD Manager',
     version: VAULT_FORMAT_VERSION,
     exportedAt: Date.now(),
     metadata: meta.metadata,
@@ -108,11 +108,11 @@ export function parseBackup(raw: string | ArrayBuffer): BackupBundle {
   }
 
   if (!isRecord(parsed)) throw new BackupError('The backup file is empty or invalid.');
-  if (parsed.format !== 'krishvault-backup') {
-    throw new BackupError('This file is not a KrishVault backup.');
+  if (parsed.format !== 'pswd-manager-backup') {
+    throw new BackupError('This file is not a PSWD Manager backup.');
   }
-  if (parsed.app !== 'KrishVault') {
-    throw new BackupError('This file was not created by KrishVault.');
+  if (parsed.app !== 'PSWD Manager') {
+    throw new BackupError('This file was not created by PSWD Manager.');
   }
   if (parsed.version !== VAULT_FORMAT_VERSION) {
     throw new VaultVersionError(parsed.version);

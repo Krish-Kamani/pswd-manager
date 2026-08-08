@@ -5,7 +5,7 @@ import { App } from './App';
 
 const container = document.getElementById('root');
 if (!container) {
-  throw new Error('KrishVault root element #root was not found.');
+  throw new Error('PSWD Manager root element #root was not found.');
 }
 
 createRoot(container).render(

@@ -1,8 +1,8 @@
-# KrishVault
+# PSWD Manager
 
-A local-first, end-to-end encrypted password manager for Krish Kamani.
+A local-first, end-to-end encrypted password manager.
 
-KrishVault stores your logins, secure notes, and generated passwords in an
+PSWD Manager stores your logins, secure notes, and generated passwords in an
 encrypted vault that lives **only on your device**. There is no backend, no
 account, no telemetry, and no cloud sync. Nothing you type ever leaves this
 machine.
@@ -67,7 +67,7 @@ npm run lint:security  # static security gate over src/
 ### First run
 
 1. Open the app and choose **Create a new vault**.
-2. Set a master password. KrishVault enforces a minimum of 8 characters;
+2. Set a master password. PSWD Manager enforces a minimum of 8 characters;
    use 12-16+ random characters for real use.
 3. Start adding logins and notes, or try **Explore with demo data** first
    (password `demo1234`, all fictional).

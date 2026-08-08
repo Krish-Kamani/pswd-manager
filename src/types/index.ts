@@ -1,5 +1,5 @@
 /**
- * KrishVault core domain types.
+ * PSWD Manager core domain types.
  *
  * Every sensitive value lives inside a `VaultEntry`, which is serialized,
  * encrypted with AES-256-GCM, and only ever persisted as ciphertext.
@@ -119,8 +119,8 @@ export interface DecryptedVault {
 
 /** Plaintext export requires explicit, separate, confirmed user intent. */
 export interface BackupBundle {
-  format: 'krishvault-backup';
-  app: 'KrishVault';
+  format: 'pswd-manager-backup';
+  app: 'PSWD Manager';
   version: VaultFormatVersion;
   exportedAt: number;
   metadata: VaultMetadata;

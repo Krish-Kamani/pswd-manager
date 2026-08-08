@@ -30,7 +30,7 @@ export function MobileHeader() {
             <Menu className="h-5 w-5" aria-hidden />
           </button>
           <Logo size="sm" />
-          <span className="text-sm font-bold tracking-tight text-white">KrishVault</span>
+          <span className="text-sm font-bold tracking-tight text-white">PSWD Manager</span>
         </div>
         <button
           type="button"
@@ -64,7 +64,7 @@ export function MobileHeader() {
               <div className="flex items-center justify-between px-5 pb-4 pt-6">
                 <div className="flex items-center gap-3">
                   <Logo />
-                  <p className="text-sm font-bold text-white">KrishVault</p>
+                  <p className="text-sm font-bold text-white">PSWD Manager</p>
                 </div>
                 <button
                   type="button"

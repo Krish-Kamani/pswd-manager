@@ -1,8 +1,8 @@
-# KrishVault Security
+# PSWD Manager Security
 
-KrishVault is a local-first, end-to-end encrypted password manager. This
+PSWD Manager is a local-first, end-to-end encrypted password manager. This
 document describes exactly what the app does, what it protects against, and
-what it does **not** protect against. KrishVault makes no claim of being
+what it does **not** protect against. PSWD Manager makes no claim of being
 "unhackable" or "military grade". Please read the threat model below and have
 the code independently audited before using it for real-world sensitive data.
 
@@ -46,7 +46,7 @@ strictly before writing anything, and never writes plaintext.
 | Component  | Chosen primitive | Why / notes |
 | ---------- | ---------------- | ----------- |
 | Data encryption | **AES-256-GCM** | Authenticated encryption: tampering is detected, not silently decrypted. 256-bit key. |
-| Key derivation | **PBKDF2-HMAC-SHA-256, 600,000 iterations** | This is **not Argon2id**. Web Crypto does not expose Argon2id, so KrishVault deliberately uses the documented PBKDF2 fallback rather than claiming Argon2id support or shipping a third-party WASM implementation. 600k iterations is a high PBKDF2 count, but PBKDF2 is memory-light: a determined attacker with GPUs can parallelize it more cheaply than a memory-hard KDF such as Argon2id or scrypt. If you need the strongest possible KDF, use a tool that ships Argon2id (e.g. KeePassXC, 1Password) and treat KrishVault's PBKDF2 as a weaker default. |
+| Key derivation | **PBKDF2-HMAC-SHA-256, 600,000 iterations** | This is **not Argon2id**. Web Crypto does not expose Argon2id, so PSWD Manager deliberately uses the documented PBKDF2 fallback rather than claiming Argon2id support or shipping a third-party WASM implementation. 600k iterations is a high PBKDF2 count, but PBKDF2 is memory-light: a determined attacker with GPUs can parallelize it more cheaply than a memory-hard KDF such as Argon2id or scrypt. If you need the strongest possible KDF, use a tool that ships Argon2id (e.g. KeePassXC, 1Password) and treat PSWD Manager's PBKDF2 as a weaker default. |
 | Randomness | `crypto.getRandomValues` everywhere | `Math.random()` is never used for anything security-sensitive. The password generator uses rejection sampling to avoid modulo bias. |
 | Key storage | Non-extractable `CryptoKey` | Raw key bytes are zeroed after import; the key is not extractable from the Web Crypto layer. |
 
@@ -70,13 +70,13 @@ strictly before writing anything, and never writes plaintext.
 
 - **Compromised browser/OS.** A keylogger, screen recorder, malware, or a
   compromised browser extension can observe the master password and the
-  decrypted vault while it is unlocked. KrishVault cannot defend against
+  decrypted vault while it is unlocked. PSWD Manager cannot defend against
   this; no local-first app can.
 - **Memory scraping while unlocked.** Decrypted entries exist in memory for
   the duration of an unlocked session (and keys are plaintext in the Web
   Crypto layer's memory). Physical access to a running, unlocked session is
   game over, same as any password manager.
-- **Dependency supply-chain attacks.** KrishVault vendors a minimal
+- **Dependency supply-chain attacks.** PSWD Manager vendors a minimal
   dependency set (React, Vite, Dexie, Framer Motion, lucide-react), but any
   npm dependency could in principle be compromised. Pin versions and audit
   the lockfile (`npm audit`) before production use.
@@ -94,7 +94,7 @@ strictly before writing anything, and never writes plaintext.
 
 ## Operational guidance
 
-- Use a master password of at least 12-16 random characters. KrishVault
+- Use a master password of at least 12-16 random characters. PSWD Manager
   enforces a hard minimum of 8, but 8 is not recommended.
 - Set auto-lock to a short interval (1-5 minutes) if the device is shared.
 - Do not export backups to untrusted media; encrypt the backup file itself

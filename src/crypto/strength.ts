@@ -7,7 +7,7 @@
  * device.
  *
  * Entropy is reported as an estimate in bits, not as a cracking time.
- * KrishVault deliberately does not claim exact password-cracking times,
+ * PSWD Manager deliberately does not claim exact password-cracking times,
  * which are hardware- and corpus-dependent.
  */
 

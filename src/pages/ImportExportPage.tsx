@@ -33,7 +33,7 @@ function downloadJson(json: string, filename: string) {
 
 function backupFilename(): string {
   const stamp = new Date().toISOString().slice(0, 10);
-  return `krishvault-backup-${stamp}.json`;
+  return `pswd-manager-backup-${stamp}.json`;
 }
 
 export function ImportExportPage({ tab }: { tab?: Tab }) {
@@ -209,7 +209,7 @@ export function ImportExportPage({ tab }: { tab?: Tab }) {
                 <FileUp className="mt-0.5 h-4 w-4 shrink-0 text-vault-accent" aria-hidden />
                 <span>
                   Choose a <code className="rounded bg-white/5 px-1">.json</code> file that was
-                  exported by KrishVault.
+                  exported by PSWD Manager.
                 </span>
               </li>
             </ul>

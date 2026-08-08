@@ -1,7 +1,7 @@
 /**
  * Security invariants enforced at the source level.
  *
- * These tests scan the `src` tree and fail the build if KrishVault ever
+ * These tests scan the `src` tree and fail the build if PSWD Manager ever
  * regresses into using insecure randomness, network calls, logging secrets,
  * or storing vault data in localStorage.
  */

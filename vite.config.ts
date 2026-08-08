@@ -2,7 +2,7 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
 
-// KrishVault is a static, offline-first app. No backend, no external API calls.
+// PSWD Manager is a static, offline-first app. No backend, no external API calls.
 export default defineConfig({
   plugins: [react()],
   resolve: {

@@ -97,7 +97,7 @@ export function useVault(): VaultContextValue {
 export function VaultProvider({ children }: { children: ReactNode }) {
   const { push } = useToast();
   const [rawPrefs, setRawPrefs] = useLocalStorage<Partial<Preferences>>(
-    'krishvault.preferences',
+    'pswd-manager.preferences',
     {},
   );
   const preferences = useMemo(() => mergePreferences(rawPrefs), [rawPrefs]);

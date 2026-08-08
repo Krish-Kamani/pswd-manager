@@ -33,8 +33,8 @@ describe('backup export', () => {
     const bundle = await exportBackup();
     const serialized = serializeBackup(bundle);
 
-    expect(bundle.format).toBe('krishvault-backup');
-    expect(bundle.app).toBe('KrishVault');
+    expect(bundle.format).toBe('pswd-manager-backup');
+    expect(bundle.app).toBe('PSWD Manager');
     expect(bundle.version).toBe(1);
     expect(bundle.entries).toHaveLength(2);
 
@@ -68,12 +68,12 @@ describe('backup parsing and validation', () => {
     expect(() => parseBackup('42')).toThrow(BackupError);
   });
 
-  it('rejects files that are not KrishVault backups', () => {
+  it('rejects files that are not PSWD Manager backups', () => {
     expect(() => parseBackup(JSON.stringify({ format: 'other' }))).toThrow(BackupError);
     expect(() =>
       parseBackup(
         JSON.stringify({
-          format: 'krishvault-backup',
+          format: 'pswd-manager-backup',
           app: 'OtherApp',
           version: 1,
           metadata: {},
@@ -87,8 +87,8 @@ describe('backup parsing and validation', () => {
     expect(() =>
       parseBackup(
         JSON.stringify({
-          format: 'krishvault-backup',
-          app: 'KrishVault',
+          format: 'pswd-manager-backup',
+          app: 'PSWD Manager',
           version: 999,
           metadata: {},
           entries: [],
@@ -101,8 +101,8 @@ describe('backup parsing and validation', () => {
     expect(() =>
       parseBackup(
         JSON.stringify({
-          format: 'krishvault-backup',
-          app: 'KrishVault',
+          format: 'pswd-manager-backup',
+          app: 'PSWD Manager',
           version: 1,
           entries: [],
         }),
@@ -112,8 +112,8 @@ describe('backup parsing and validation', () => {
     expect(() =>
       parseBackup(
         JSON.stringify({
-          format: 'krishvault-backup',
-          app: 'KrishVault',
+          format: 'pswd-manager-backup',
+          app: 'PSWD Manager',
           version: 1,
           metadata: { version: 1, kdf: { name: 'not-pbkdf2' } },
           entries: [],
@@ -127,8 +127,8 @@ describe('backup parsing and validation', () => {
     expect(() =>
       parseBackup(
         JSON.stringify({
-          format: 'krishvault-backup',
-          app: 'KrishVault',
+          format: 'pswd-manager-backup',
+          app: 'PSWD Manager',
           version: 1,
           metadata: {
             version: 1,
@@ -149,8 +149,8 @@ describe('backup parsing and validation', () => {
 
   it('rejects entries with invalid ids or payloads', () => {
     const base = {
-      format: 'krishvault-backup',
-      app: 'KrishVault',
+      format: 'pswd-manager-backup',
+      app: 'PSWD Manager',
       version: 1,
       metadata: {
         version: 1,
@@ -206,8 +206,8 @@ describe('backup import', () => {
     // Here we confirm the defensive layer underneath: a bundle whose wrapped
     // key is garbage still cannot be unlocked.
     const bogus = {
-      format: 'krishvault-backup',
-      app: 'KrishVault',
+      format: 'pswd-manager-backup',
+      app: 'PSWD Manager',
       version: 1,
       exportedAt: Date.now(),
       metadata: {

@@ -2,7 +2,7 @@
  * Cryptographically secure random generation.
  *
  * Everything security-sensitive must go through `crypto.getRandomValues`.
- * `Math.random()` is never used anywhere in KrishVault.
+ * `Math.random()` is never used anywhere in PSWD Manager.
  */
 
 import { base64ToBytes, bytesToBase64 } from './encoding';

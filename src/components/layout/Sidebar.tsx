@@ -55,7 +55,7 @@ export function Sidebar() {
       <div className="flex items-center gap-3 px-5 pb-5 pt-6">
         <Logo />
         <div className="leading-tight">
-          <p className="text-sm font-bold tracking-tight text-white">KrishVault</p>
+          <p className="text-sm font-bold tracking-tight text-white">PSWD Manager</p>
           <p className="text-[11px] text-zinc-500">Local-first encrypted vault</p>
         </div>
       </div>

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * KrishVault static security gate.
+ * PSWD Manager static security gate.
  *
  * Scans `src` for the invariants that must never regress:
  *   - No network calls (fetch, XMLHttpRequest, sendBeacon, WebSocket)
@@ -91,11 +91,11 @@ for (const file of listFiles(SRC)) {
 }
 
 if (findings.length > 0) {
-  console.error('KrishVault security check FAILED:\n');
+  console.error('PSWD Manager security check FAILED:\n');
   for (const finding of findings) {
     console.error(`  - ${finding}`);
   }
   process.exit(1);
 }
 
-console.log('KrishVault security check passed: no findings in src.');
+console.log('PSWD Manager security check passed: no findings in src.');

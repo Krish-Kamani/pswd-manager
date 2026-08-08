@@ -2,7 +2,7 @@
  * Clipboard handling for sensitive values.
  *
  * Clipboard security depends entirely on the operating system and other
- * applications that may read the clipboard. KrishVault:
+ * applications that may read the clipboard. PSWD Manager:
  *
  * 1. Copies the value with `navigator.clipboard.writeText` when available,
  *    falling back to a hidden textarea + `document.execCommand('copy')`.

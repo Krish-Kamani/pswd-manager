@@ -30,7 +30,7 @@ export function UnlockPage() {
         <div className="mb-8 flex flex-col items-center text-center">
           <Logo size="lg" />
           <h1 className="mt-4 text-2xl font-bold tracking-tight text-white">Welcome back</h1>
-          <p className="mt-1 text-sm text-zinc-500">Unlock KrishVault to view your entries.</p>
+          <p className="mt-1 text-sm text-zinc-500">Unlock PSWD Manager to view your entries.</p>
         </div>
 
         <form

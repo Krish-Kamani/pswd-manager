@@ -1,8 +1,8 @@
 {
-  "name": "krishvault",
+  "name": "pswd-manager",
   "private": true,
   "version": "1.0.0",
-  "description": "KrishVault - a local-first, end-to-end encrypted password manager for Krish Kamani.",
+  "description": "PSWD Manager - a local-first, end-to-end encrypted password manager.",
   "license": "MIT",
   "type": "module",
   "scripts": {

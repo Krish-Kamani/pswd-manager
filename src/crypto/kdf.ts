@@ -3,7 +3,7 @@
  *
  * Actual KDF used: PBKDF2-HMAC-SHA-256 (600,000 iterations, 32-byte salt).
  *
- * Web Crypto does not expose Argon2id, so KrishVault intentionally uses the
+ * Web Crypto does not expose Argon2id, so PSWD Manager intentionally uses the
  * documented PBKDF2 fallback rather than claiming Argon2id support or pulling
  * in a third-party WASM implementation. This is disclosed in SECURITY.md.
  *

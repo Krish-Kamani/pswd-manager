@@ -18,7 +18,7 @@ function SplashScreen() {
   return (
     <div
       role="status"
-      aria-label="Loading KrishVault"
+      aria-label="Loading PSWD Manager"
       className="flex min-h-screen flex-col items-center justify-center gap-4 bg-vault-bg"
     >
       <Logo size="lg" />

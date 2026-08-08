@@ -79,7 +79,7 @@ export function SettingsPage() {
             checked={preferences.blurOnBlur}
             onChange={(v) => updatePreferences({ blurOnBlur: v })}
             label="Blur app when it loses focus"
-            description="Blurs the whole window when you switch away from KrishVault."
+            description="Blurs the whole window when you switch away from PSWD Manager."
           />
 
           <div className="flex items-center justify-between gap-4 py-3">
@@ -121,7 +121,7 @@ export function SettingsPage() {
       </Card>
 
       <Card>
-        <Card.Header title="About KrishVault" subtitle="Local-first, end-to-end encrypted." />
+        <Card.Header title="About PSWD Manager" subtitle="Local-first, end-to-end encrypted." />
         <Card.Body className="flex flex-col gap-3 text-sm text-zinc-400">
           <p className="flex items-start gap-2.5">
             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-vault-accent" aria-hidden />
@@ -133,7 +133,7 @@ export function SettingsPage() {
           <p className="flex items-start gap-2.5">
             <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden />
             <span>
-              No app is unhackable. KrishVault is open source and should be independently
+              No app is unhackable. PSWD Manager is open source and should be independently
               reviewed before storing real sensitive credentials.
             </span>
           </p>

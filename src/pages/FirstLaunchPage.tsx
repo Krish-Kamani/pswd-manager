@@ -108,7 +108,7 @@ export function FirstLaunchPage() {
         <div className="mb-6 flex justify-center">
           <Logo size="lg" />
         </div>
-        <h1 className="text-3xl font-bold tracking-tight text-white">KrishVault</h1>
+        <h1 className="text-3xl font-bold tracking-tight text-white">PSWD Manager</h1>
         <p className="mt-2 text-sm leading-relaxed text-zinc-400">
           Your passwords stay encrypted locally.
           <br />
@@ -205,7 +205,7 @@ export function FirstLaunchPage() {
         open={step === 'explain'}
         onClose={() => setStep('password')}
         title="Before we create your vault"
-        description="KrishVault protects your data with encryption, not with passwords you can reset."
+        description="PSWD Manager protects your data with encryption, not with passwords you can reset."
       >
         <ul className="mb-5 space-y-3 text-sm text-zinc-400">
           <li className="flex gap-3">

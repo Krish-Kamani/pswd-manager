@@ -23,11 +23,11 @@ export interface EntryRecord {
   payload: EncryptedPayload;
 }
 
-export class KrishVaultDB extends Dexie {
+export class PswdManagerDB extends Dexie {
   meta!: Table<MetaRecord, string>;
   entries!: Table<EntryRecord, string>;
 
-  constructor(name = 'krishvault') {
+  constructor(name = 'pswd-manager') {
     super(name);
     this.version(1).stores({
       meta: 'key',
@@ -37,9 +37,9 @@ export class KrishVaultDB extends Dexie {
 }
 
 /** Shared default instance used by the app. */
-export const db = new KrishVaultDB();
+export const db = new PswdManagerDB();
 
 /** Create an isolated instance (used by tests with fake-indexeddb). */
-export function createDb(): KrishVaultDB {
-  return new KrishVaultDB();
+export function createDb(): PswdManagerDB {
+  return new PswdManagerDB();
 }

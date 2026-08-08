@@ -222,7 +222,7 @@ export function DashboardPage() {
         transition={{ delay: 0.4 }}
         className="text-center text-[11px] text-zinc-700"
       >
-        KrishVault encrypts with AES-256-GCM. No server. No telemetry.
+        PSWD Manager encrypts with AES-256-GCM. No server. No telemetry.
       </motion.p>
     </div>
   );
