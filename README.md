@@ -64,6 +64,98 @@ npm run typecheck  # tsc -b --noEmit
 npm run lint:security  # static security gate over src/
 ```
 
+## Installation
+
+Grab the **latest release** with a single command. The installers query the
+GitHub Releases API, so they always install the current version, no matter
+which release is out. You never edit them when a new version ships.
+
+### Windows (PowerShell)
+
+```powershell
+irm https://raw.githubusercontent.com/Krish-Kamani/pswd-manager/main/install.ps1 | iex
+```
+
+The PowerShell installer detects x86_64, downloads the latest `.exe` (NSIS)
+installer from the official GitHub release (`.msi` as a fallback), verifies
+its SHA-256 against the release digest, runs it silently, and cleans up.
+Accept the UAC prompt when it appears.
+
+### Debian / Ubuntu (bash)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Krish-Kamani/pswd-manager/main/install.sh | bash
+```
+
+The Linux installer detects Debian vs Ubuntu, verifies the architecture,
+finds the latest `.deb` from the official release, verifies its SHA-256,
+and installs it with `apt-get`. It refuses to run on unsupported
+distributions or architectures.
+
+### Arch Linux (bash)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Krish-Kamani/pswd-manager/main/install-arch.sh | bash
+```
+
+pswd-manager ships `.deb` and `.rpm` packages, not native Arch packages, so
+the Arch installer builds a proper Arch package on the fly: it downloads the
+latest official release asset, generates a temporary `PKGBUILD`, builds it
+with `makepkg`, and installs it with `sudo pacman -U`. Requires `base-devel`
+(makepkg/fakeroot) and `binutils` (ar). Do not run it as root.
+
+### What the one-command installers do
+
+```
+[pswd-manager] Detecting operating system...
+[pswd-manager] Detecting architecture...
+[pswd-manager] Finding latest release...
+[pswd-manager] Latest version: v0.1.0
+[pswd-manager] Downloading installer...
+[pswd-manager] Installing...
+[pswd-manager] Installation completed successfully.
+```
+
+Every installer:
+
+- Always resolves the **latest** GitHub release - never a hardcoded version.
+- Verifies the download against the release's SHA-256 digest when available.
+- Only downloads assets hosted by the official `Krish-Kamani/pswd-manager`
+  repository (HTTPS only, no third-party mirrors).
+- Fails safely with a clear message on unsupported OS/architecture, missing
+  assets, download failures, permission failures, or installation failures.
+- Cleans up all temporary files afterwards.
+
+### Manual installation
+
+Prefer the one-liners above. If you want to install by hand instead:
+
+1. Open <https://github.com/Krish-Kamani/pswd-manager/releases/latest>.
+2. Download the package for your platform:
+
+   - Debian/Ubuntu: `pswd-manager_<version>_amd64.deb`
+   - Fedora/RHEL/openSUSE: `pswd-manager-<version>-1.x86_64.rpm`
+   - Windows: `pswd-manager_<version>_x64-setup.exe` or `pswd-manager_<version>_x64_en-US.msi`
+   - Arch: install the `.deb` via the `install-arch.sh` script or repackage it
+     manually - do not force-install `.deb` files with `pacman`.
+
+3. Install it with your package manager:
+
+   ```bash
+   # Debian / Ubuntu
+   sudo apt install -y ./pswd-manager_<version>_amd64.deb
+
+   # RPM-based
+   sudo dnf install ./pswd-manager-<version>-1.x86_64.rpm
+
+   # Windows (silent)
+   .\pswd-manager_<version>_x64-setup.exe /S
+   msiexec /i .\pswd-manager_<version>_x64_en-US.msi /qn
+   ```
+
+> Verify the SHA-256 of anything you download manually against the digest
+> shown on the release page before installing.
+
 ### First run
 
 1. Open the app and choose **Create a new vault**.
